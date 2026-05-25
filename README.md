@@ -1,3 +1,3 @@
 # Verzeichnis
 
-* [[CachyOS]]
+* [CachyOS](CachyOS.md)
