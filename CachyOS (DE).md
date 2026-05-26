@@ -1,3 +1,5 @@
+[🇺🇸 EN](CachyOS%20(EN).md)
+
 # Hintergrund
 
 Einrichten eines Linux-System mit vollständiger Festplattenverschlüsselung. Windows BitLocker ist keine Option, weil Microsoft die BitLocker Schlüssel in der Cloud speichert und in der Vergangenheit an Dritte übergeben hat. Windows mit VeraCrypt bietet nur bedingt Schutz und ist komplexer zu verwalten, weil die komplette Festplatte für ein größeres Update entschlüsselt werden muss. Es soll eine Hauptfestplatte M.2 SSD für das System geben. Dazu mind. eine weitere Festplatte SATA SSD für nicht wichtige Daten wie Spiele. Zuletzt gibt es noch ein Offline-Backup mit einer HDD Festplatte.
@@ -21,17 +23,17 @@ Einrichten eines Linux-System mit vollständiger Festplattenverschlüsselung. Wi
 
 # Verschlüsselung-Empfehlung
 
-Um das gesamte System und dynamisch weitere Festplatten zu verschlüsseln wird LUKS + PIN (manuelle Passworteingabe) empfohlen. Es besteht die Möglichkeit die Verschlüsselung dem TPM Chip mit "TPM-backed Full-Disk-Encryption" zu überlassen — LUKS+TPM-Lösung, jedoch bietet diese Lösung Komfort zum Nachteil der Sicherheit.
+Um das gesamte System und dynamisch weitere Festplatten zu verschlüsseln wird **LUKS + PIN (manuelle Passworteingabe)** empfohlen. Es besteht die Möglichkeit die Verschlüsselung dem TPM Chip mit "TPM-backed Full-Disk-Encryption" zu überlassen — LUKS+TPM-Lösung, jedoch bietet diese Lösung Komfort zum Nachteil der Sicherheit.
 
 ## Vorteile gegenüber klassischem LUKS
 
-|                                     | Klassisches LUKS       | TPM-backed         |
-| ----------------------------------- | ---------------------- | ------------------ |
+|                                     | Klassisches LUKS       | TPM-backed           |
+| ----------------------------------- | ---------------------- | -------------------- |
 | Passwort beim Booten                | ✅ Immer                | ❌ Nicht nötig      |
 | Schutz bei Diebstahl                | ✅                      | ❌                  |
 | Schutz bei ausgebautem Laufwerk     | ✅                      | ✅                  |
 | Schutz bei manipuliertem Bootloader | ❌ (du merkst es nicht) | ✅ (TPM verweigert) |
-| Bequemlichkeit                      | Weniger                | Mehr               |
+| Bequemlichkeit                      | Weniger                 | Mehr                |
 
 # Installation
 
@@ -82,9 +84,9 @@ HDD (Offline-Backup):
 
 **"Manual Partitioning"** wählen:
 
-| Partition | Größe  | Dateisystem | Mountpoint  | Optionen                                         |
-| --------- | ------ | ----------- | ----------- | ------------------------------------------------ |
-| EFI       | 1–2 GB | FAT32       | `/boot/efi` | —                                                |
+| Partition | Größe  | Dateisystem | Mountpoint  | Optionen                                          |
+| --------- | ------ | ----------- | ----------- | ------------------------------------------------- |
+| EFI       | 1–2 GB | FAT32       | `/boot/efi` | —                                                 |
 | Root      | Rest   | BTRFS       | `/`         | ✅ Verschlüsselung mit Passworteingabe aktivieren |
 
 > ⚠️ SATA SSD und HDD beim Installer **nicht anfassen** — werden nach der Installation manuell eingerichtet.
