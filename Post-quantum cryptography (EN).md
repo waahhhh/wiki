@@ -1,3 +1,5 @@
+[🇩🇪 DE](Post-Quanten-Kryptographie%20(DE).md)
+
 TL;DR:
 - **ML-KEM ([FIPS 203](https://csrc.nist.gov/pubs/fips/203/final))** for encryption / key exchange (e.g., email contents, SSH & TLS connections)
 	- common: `mlkem768x25519-sha256` (SSH) or `ML-KEM-768+X25519` (OpenPGP)
